@@ -1,0 +1,889 @@
+
+/* =========================================
+   BUILDTRACK - ALL PROJECTS PAGE
+   Main Page Layout
+========================================= */
+
+.all-projects-page {
+  width: 100%;
+  padding: 30px;
+  min-height: calc(100vh - 90px);
+  background: #f5f7fb;
+  color: #172033;
+}
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.projects-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.projects-heading h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #172033;
+}
+
+.projects-heading p {
+  color: #8993a4;
+  font-size: 13px;
+}
+
+.projects-refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 8px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.projects-refresh-btn:hover {
+  background: #eff4ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+
+/* =========================================
+   PROJECT STATISTICS
+========================================= */
+
+.projects-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.project-stat-card {
+  background: #ffffff;
+  border: 1px solid #e8ebf1;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: 0.25s ease;
+}
+
+.project-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(20, 40, 80, 0.06);
+}
+
+.project-stat-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-stat-icon.blue {
+  background: #eaf1ff;
+  color: #2563eb;
+}
+
+.project-stat-icon.orange {
+  background: #fff3e6;
+  color: #f08b25;
+}
+
+.project-stat-icon.green {
+  background: #e8f8ef;
+  color: #16a36a;
+}
+
+.project-stat-icon.purple {
+  background: #f1eaff;
+  color: #8555d6;
+}
+
+.project-stat-card p {
+  font-size: 12px;
+  color: #8993a4;
+  margin-bottom: 8px;
+}
+
+.project-stat-card h3 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #172033;
+}
+
+
+/* =========================================
+   PROJECT TABLE CONTAINER
+========================================= */
+
+.projects-table-container {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e8ebf1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   TABLE HEADING
+========================================= */
+
+.projects-table-heading {
+  padding: 23px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.projects-table-heading h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+  color: #172033;
+}
+
+.projects-table-heading p {
+  color: #8993a4;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
+
+.projects-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.projects-search {
+  width: 230px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  background: #f7f8fb;
+  border: 1px solid #e8ebf1;
+  border-radius: 8px;
+  color: #8993a4;
+}
+
+.projects-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: #172033;
+}
+
+.projects-search input::placeholder {
+  color: #a0a9b7;
+}
+
+.projects-search button {
+  border: none;
+  background: transparent;
+  color: #8993a4;
+  display: flex;
+  cursor: pointer;
+}
+
+.projects-filter {
+  min-width: 145px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid #e8ebf1;
+  border-radius: 8px;
+  color: #657187;
+}
+
+.projects-filter select {
+  flex: 1;
+  width: 100%;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: #344054;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   TABLE WRAPPER
+========================================= */
+
+.projects-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.projects-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+
+/* =========================================
+   TABLE HEADER
+========================================= */
+
+.projects-table thead {
+  background: #f8f9fc;
+}
+
+.projects-table th {
+  padding: 16px 18px;
+  color: #8993a4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  border-bottom: 1px solid #edf0f5;
+}
+
+
+/* =========================================
+   TABLE BODY
+========================================= */
+
+.projects-table td {
+  padding: 17px 18px;
+  border-bottom: 1px solid #f0f2f6;
+  vertical-align: middle;
+  font-size: 12px;
+}
+
+.projects-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.projects-table tbody tr:hover {
+  background: #fafbfe;
+}
+
+.projects-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================
+   PROJECT NAME
+========================================= */
+
+.project-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 170px;
+}
+
+.project-small-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf3ff;
+  color: #2563eb;
+}
+
+.project-name-cell h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #172033;
+  margin-bottom: 5px;
+}
+
+.project-name-cell span {
+  font-size: 10px;
+  color: #9aa3b2;
+}
+
+
+/* =========================================
+   OWNER DETAILS
+========================================= */
+
+.project-owner-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 120px;
+}
+
+.project-owner-cell strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #344054;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.project-owner-cell span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8993a4;
+  font-size: 10px;
+}
+
+
+/* =========================================
+   LOCATION
+========================================= */
+
+.project-location-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 180px;
+  color: #8993a4;
+}
+
+.project-location-cell svg {
+  min-width: 15px;
+  color: #2563eb;
+}
+
+.project-location-cell span {
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   CONSTRUCTION DETAILS
+========================================= */
+
+.project-construction-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-construction-cell strong {
+  font-size: 11px;
+  color: #344054;
+}
+
+.project-construction-cell span {
+  font-size: 10px;
+  color: #8993a4;
+}
+
+
+/* =========================================
+   PROJECT DATE
+========================================= */
+
+.project-date-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #657187;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.project-date-cell svg {
+  color: #8993a4;
+}
+
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-running {
+  color: #12834f;
+  background: #e6f8ef;
+}
+
+.status-completed {
+  color: #2563eb;
+  background: #eaf1ff;
+}
+
+.status-planning {
+  color: #c47a16;
+  background: #fff4df;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.project-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.project-action-buttons button {
+  width: 31px;
+  height: 31px;
+  border: 1px solid #e8ebf1;
+  border-radius: 7px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.project-view-btn {
+  color: #2563eb;
+}
+
+.project-view-btn:hover {
+  background: #edf3ff;
+  border-color: #2563eb;
+}
+
+.project-edit-btn {
+  color: #d58b1d;
+}
+
+.project-edit-btn:hover {
+  background: #fff5e5;
+  border-color: #d58b1d;
+}
+
+.project-delete-btn {
+  color: #e04444;
+}
+
+.project-delete-btn:hover {
+  background: #fff0f0;
+  border-color: #e04444;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.projects-empty-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 30px;
+}
+
+.empty-project-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf3ff;
+  color: #2563eb;
+  margin-bottom: 5px;
+}
+
+.projects-empty-state h3 {
+  font-size: 17px;
+  color: #172033;
+}
+
+.projects-empty-state p {
+  color: #8993a4;
+  font-size: 12px;
+}
+
+.projects-empty-state button {
+  margin-top: 8px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   TABLE FOOTER
+========================================= */
+
+.projects-table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 23px;
+  border-top: 1px solid #edf0f5;
+  background: #ffffff;
+}
+
+.projects-table-footer p {
+  font-size: 11px;
+  color: #8993a4;
+}
+
+.projects-table-footer strong {
+  color: #172033;
+}
+
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.project-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+
+/* =========================================
+   EDIT MODAL
+========================================= */
+
+.project-edit-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 13px;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: projectModalOpen 0.2s ease;
+}
+
+@keyframes projectModalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.project-modal-header {
+  padding: 23px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.project-modal-header h3 {
+  font-size: 19px;
+  color: #172033;
+  margin-bottom: 6px;
+}
+
+.project-modal-header p {
+  font-size: 12px;
+  color: #8993a4;
+}
+
+.project-modal-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 7px;
+  background: #f3f5f8;
+  color: #657187;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.project-modal-close:hover {
+  background: #ffecec;
+  color: #e04444;
+}
+
+
+/* =========================================
+   MODAL FORM BODY
+========================================= */
+
+.project-modal-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.project-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-modal-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.project-modal-field input,
+.project-modal-field select {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #e1e5ec;
+  border-radius: 7px;
+  outline: none;
+  background: #ffffff;
+  color: #172033;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.project-modal-field input:focus,
+.project-modal-field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.project-modal-field input::placeholder {
+  color: #a0a9b7;
+}
+
+.project-modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.project-modal-footer {
+  padding: 18px 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #edf0f5;
+  background: #fafbfc;
+}
+
+.project-modal-footer button {
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.project-modal-cancel {
+  border: 1px solid #e1e5ec;
+  background: #ffffff;
+  color: #657187;
+}
+
+.project-modal-cancel:hover {
+  background: #f1f3f6;
+}
+
+.project-modal-save {
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.project-modal-save:hover {
+  background: #1d4ed8;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .projects-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .projects-table-actions {
+    width: 100%;
+  }
+
+  .projects-search {
+    flex: 1;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+  .all-projects-page {
+    padding: 18px 12px;
+  }
+
+  .projects-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .projects-heading h2 {
+    font-size: 21px;
+  }
+
+  .projects-heading p {
+    max-width: 230px;
+    line-height: 1.5;
+  }
+
+  .projects-refresh-btn {
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .projects-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .project-stat-card {
+    padding: 14px 10px;
+    gap: 9px;
+  }
+
+  .project-stat-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .project-stat-icon svg {
+    width: 18px;
+  }
+
+  .project-stat-card p {
+    font-size: 10px;
+  }
+
+  .project-stat-card h3 {
+    font-size: 21px;
+  }
+
+  .projects-table-heading {
+    padding: 17px 14px;
+  }
+
+  .projects-table-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .projects-search,
+  .projects-filter {
+    width: 100%;
+  }
+
+  .projects-table-footer {
+    padding: 15px;
+  }
+
+  .projects-table-footer p {
+    font-size: 9px;
+  }
+
+  .project-modal-overlay {
+    padding: 10px;
+  }
+
+  .project-edit-modal {
+    max-height: 95vh;
+  }
+
+  .project-modal-header,
+  .project-modal-body {
+    padding: 18px;
+  }
+
+  .project-modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-modal-footer {
+    padding: 15px 18px;
+  }
+
+}
