@@ -363,9 +363,10 @@ const KEY_TO_API = {
   [KEYS.settings]: 'settings'
 };
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+let backendSynced = false;
 
-// Save data to localStorage AND sync silently to MongoDB backend
+// Save data to localStorage AND sync to MongoDB backend (only after initial sync finishes)
 export function saveData(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -374,15 +375,21 @@ export function saveData(key, value) {
   }
 
   const apiKey = KEY_TO_API[key];
-  if (!apiKey) return;
+  if (!apiKey || !backendSynced) return;
 
   fetch(`${API_BASE}/api/data/${apiKey}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ value })
-  }).catch(() => {
-    // Offline or backend not running — data stays safely in localStorage
-  });
+  })
+    .then((res) => {
+      if (!res.ok) {
+        console.error(`Failed to sync ${apiKey} to backend:`, res.status);
+      }
+    })
+    .catch((error) => {
+      console.error(`Backend sync error for ${apiKey}:`, error.message);
+    });
 }
 
 // Sync all data between browser localStorage and MongoDB backend on app start
@@ -418,6 +425,7 @@ export async function syncWithBackend() {
       }
     }
 
+    backendSynced = true;
     return 'connected';
   } catch {
     return 'server-offline';
