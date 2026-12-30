@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// Simple key-value storage for floors, materials, payments, expenses, etc.
 const appDataSchema = new mongoose.Schema(
   {
     key: { type: String, required: true, unique: true, trim: true },

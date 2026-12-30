@@ -1,6 +1,3 @@
-// Simple helper file to save and load BUILDTRACK data in browser localStorage
-
-// All storage keys in one place
 export const KEYS = {
   projects: 'buildtrack_projects',
   floors: 'buildtrack_floors',
@@ -13,7 +10,6 @@ export const KEYS = {
   settings: 'buildtrack_settings'
 };
 
-// Standard construction stages for Project Progress Tracker
 export const PROGRESS_STAGES = [
   'Excavation',
   'Foundation',
@@ -27,7 +23,6 @@ export const PROGRESS_STAGES = [
   'Handover'
 ];
 
-// Default company settings
 export const defaultSettings = {
   companyName: 'BUILDTRACK Constructions',
   ownerName: 'Rajesh Sharma',
@@ -38,7 +33,6 @@ export const defaultSettings = {
   defaultGst: 18
 };
 
-// Sample data shown only on the very first visit
 export const sampleData = {
   projects: [
     {
@@ -263,7 +257,6 @@ export const sampleData = {
     }
   ],
 
-  // Client installment payments received
   payments: [
     {
       id: 'pay-1',
@@ -297,7 +290,6 @@ export const sampleData = {
     }
   ],
 
-  // Completed stages for each project
   progress: {
     'proj-1': ['Excavation', 'Foundation', 'Pillars & Beams', 'Slab Casting'],
     'proj-2': ['Excavation'],
@@ -318,7 +310,6 @@ export const sampleData = {
   settings: defaultSettings
 };
 
-// Load data from localStorage safely (checks if saved type matches fallback)
 export function loadData(key, fallback) {
   try {
     const saved = localStorage.getItem(key);
@@ -330,7 +321,6 @@ export function loadData(key, fallback) {
 
     const parsed = JSON.parse(saved);
 
-    // Prevent crashes if saved data is corrupted or wrong type
     if (Array.isArray(fallback) && !Array.isArray(parsed)) {
       return fallback;
     }
@@ -350,7 +340,6 @@ export function loadData(key, fallback) {
   }
 }
 
-// Convert storage key (e.g. "buildtrack_projects") to backend API key ("projects")
 const KEY_TO_API = {
   [KEYS.projects]: 'projects',
   [KEYS.floors]: 'floors',
@@ -366,7 +355,7 @@ const KEY_TO_API = {
 const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 let backendSynced = false;
 
-// Save data to localStorage AND sync to MongoDB backend (only after initial sync finishes)
+// Only syncs to backend after the initial load completes
 export function saveData(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -392,7 +381,6 @@ export function saveData(key, value) {
     });
 }
 
-// Sync all data between browser localStorage and MongoDB backend on app start
 // Returns: 'connected' | 'db-offline' | 'server-offline'
 export async function syncWithBackend() {
   try {
@@ -410,7 +398,6 @@ export async function syncWithBackend() {
     const result = await syncRes.json();
     const remoteData = result.data || {};
 
-    // For each section: pull from MongoDB if present, otherwise seed MongoDB once
     const entries = Object.entries(KEY_TO_API);
     for (const [storageKey, apiKey] of entries) {
       if (Object.prototype.hasOwnProperty.call(remoteData, apiKey)) {
@@ -432,7 +419,6 @@ export async function syncWithBackend() {
   }
 }
 
-// Restore sample data for all sections
 export function resetSampleData() {
   saveData(KEYS.projects, sampleData.projects);
   saveData(KEYS.floors, sampleData.floors);
@@ -445,7 +431,6 @@ export function resetSampleData() {
   saveData(KEYS.settings, sampleData.settings);
 }
 
-// Clear all saved data (keep empty arrays/objects)
 export function clearAllData() {
   saveData(KEYS.projects, []);
   saveData(KEYS.floors, []);
@@ -457,7 +442,6 @@ export function clearAllData() {
   saveData(KEYS.progress, {});
 }
 
-// Delete a project and clean up all linked records in localStorage
 export function deleteProjectWithData(projectId) {
   const removeByProject = (key, fallback) => {
     const list = loadData(key, fallback);
@@ -488,7 +472,6 @@ export function deleteProjectWithData(projectId) {
   }
 }
 
-// Get next unique quotation number (e.g. QT-1003)
 export function getNextQuoteNumber(quotations) {
   let maxNum = 1000;
 
@@ -502,19 +485,16 @@ export function getNextQuoteNumber(quotations) {
   return `QT-${maxNum + 1}`;
 }
 
-// Calculate single project completion percentage from saved stages
 export function getProjectProgress(progressMap, projectId) {
   const completed = progressMap?.[projectId] || [];
   if (PROGRESS_STAGES.length === 0) return 0;
   return Math.round((completed.length / PROGRESS_STAGES.length) * 100);
 }
 
-// Create a simple unique ID
 export function makeId(prefix = 'id') {
   return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 }
 
-// Format number as Indian Rupees
 export function formatMoney(amount) {
   const num = Number(amount) || 0;
   return new Intl.NumberFormat('en-IN', {
@@ -524,7 +504,6 @@ export function formatMoney(amount) {
   }).format(num);
 }
 
-// Format date as "12 Oct 2026"
 export function formatDate(dateString) {
   if (!dateString) return 'Not available';
   const date = new Date(dateString);
@@ -536,7 +515,6 @@ export function formatDate(dateString) {
   });
 }
 
-// Calculate single project total construction area (length x width x floors)
 export function getProjectArea(project) {
   const length = Number(project.length) || 0;
   const width = Number(project.width) || 0;

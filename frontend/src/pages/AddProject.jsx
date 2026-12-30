@@ -19,7 +19,6 @@ function AddProject() {
   const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
 
-  // Live area calculation while typing
   const plotArea = (Number(form.length) || 0) * (Number(form.width) || 0);
   const floorCount = Number(form.floors) > 0 ? Number(form.floors) : 0;
   const totalArea = plotArea * floorCount;
@@ -40,7 +39,6 @@ function AddProject() {
       return;
     }
 
-    // Load old projects and add the new one at the top
     const oldProjects = loadData(KEYS.projects, sampleData.projects);
     const newProject = {
       id: makeId('proj'),
@@ -74,7 +72,6 @@ function AddProject() {
       </div>
 
       <form onSubmit={handleSubmit}>
-        {/* Section 1: Basic Info */}
         <div className="form-section">
           <h3><Building2 size={19} /> Basic Information</h3>
 
@@ -126,7 +123,6 @@ function AddProject() {
           </div>
         </div>
 
-        {/* Section 2: Plot & Area */}
         <div className="form-section">
           <h3>Plot & Construction Details</h3>
 
@@ -193,7 +189,6 @@ function AddProject() {
             </div>
           </div>
 
-          {/* Live Area Preview */}
           <div className="preview-box">
             <div>
               <span>Plot Area (Single Floor)</span>

@@ -29,7 +29,6 @@ function Measurements() {
     saveData(KEYS.measurements, items);
   }, [items]);
 
-  // Calculate single measurement value (L x W x H)
   function calcValue(m) {
     const l = Number(m.length) || 0;
     const w = Number(m.width) || 0;
@@ -45,7 +44,7 @@ function Measurements() {
       ? items
       : items.filter((item) => item.projectId === selectedProject);
 
-  // Separate totals by unit so sq ft, cu ft and rft are not mixed
+  // Keep unit totals separate so sq ft, cu ft and rft are not mixed
   const totalSqFt = visibleItems
     .filter((i) => i.unit === 'sq ft')
     .reduce((sum, i) => sum + calcValue(i), 0);
@@ -125,7 +124,6 @@ function Measurements() {
         </select>
       </div>
 
-      {/* Add Measurement Form */}
       <div className="card">
         <div className="card-header">
           <div>
@@ -260,7 +258,6 @@ function Measurements() {
         </form>
       </div>
 
-      {/* Measurements Table */}
       <div className="card">
         <div className="card-header">
           <div>

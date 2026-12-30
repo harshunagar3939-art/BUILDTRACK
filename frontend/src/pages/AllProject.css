@@ -1,8 +1,5 @@
 
-/* =========================================
-   BUILDTRACK - ALL PROJECTS PAGE
-   Main Page Layout
-========================================= */
+/* BUILDTRACK - ALL PROJECTS PAGE */
 
 .all-projects-page {
   width: 100%;
@@ -13,9 +10,7 @@
 }
 
 
-/* =========================================
-   PAGE HEADING
-========================================= */
+/* PAGE HEADING */
 
 .projects-heading {
   display: flex;
@@ -58,9 +53,7 @@
 }
 
 
-/* =========================================
-   PROJECT STATISTICS
-========================================= */
+/* PROJECT STATISTICS */
 
 .projects-stats-grid {
   display: grid;
@@ -128,9 +121,7 @@
 }
 
 
-/* =========================================
-   PROJECT TABLE CONTAINER
-========================================= */
+/* PROJECT TABLE CONTAINER */
 
 .projects-table-container {
   width: 100%;
@@ -141,9 +132,7 @@
 }
 
 
-/* =========================================
-   TABLE HEADING
-========================================= */
+/* TABLE HEADING */
 
 .projects-table-heading {
   padding: 23px 24px;
@@ -166,9 +155,7 @@
 }
 
 
-/* =========================================
-   SEARCH AND FILTER
-========================================= */
+/* SEARCH AND FILTER */
 
 .projects-table-actions {
   display: flex;
@@ -236,9 +223,7 @@
 }
 
 
-/* =========================================
-   TABLE WRAPPER
-========================================= */
+/* TABLE WRAPPER */
 
 .projects-table-wrapper {
   width: 100%;
@@ -253,9 +238,7 @@
 }
 
 
-/* =========================================
-   TABLE HEADER
-========================================= */
+/* TABLE HEADER */
 
 .projects-table thead {
   background: #f8f9fc;
@@ -272,9 +255,7 @@
 }
 
 
-/* =========================================
-   TABLE BODY
-========================================= */
+/* TABLE BODY */
 
 .projects-table td {
   padding: 17px 18px;
@@ -296,9 +277,7 @@
 }
 
 
-/* =========================================
-   PROJECT NAME
-========================================= */
+/* PROJECT NAME */
 
 .project-name-cell {
   display: flex;
@@ -332,9 +311,7 @@
 }
 
 
-/* =========================================
-   OWNER DETAILS
-========================================= */
+/* OWNER DETAILS */
 
 .project-owner-cell {
   display: flex;
@@ -361,9 +338,7 @@
 }
 
 
-/* =========================================
-   LOCATION
-========================================= */
+/* LOCATION */
 
 .project-location-cell {
   display: flex;
@@ -383,9 +358,7 @@
 }
 
 
-/* =========================================
-   CONSTRUCTION DETAILS
-========================================= */
+/* CONSTRUCTION DETAILS */
 
 .project-construction-cell {
   display: flex;
@@ -404,9 +377,7 @@
 }
 
 
-/* =========================================
-   PROJECT DATE
-========================================= */
+/* PROJECT DATE */
 
 .project-date-cell {
   display: flex;
@@ -422,9 +393,7 @@
 }
 
 
-/* =========================================
-   STATUS BADGES
-========================================= */
+/* STATUS BADGES */
 
 .project-status {
   display: inline-flex;
@@ -453,9 +422,7 @@
 }
 
 
-/* =========================================
-   ACTION BUTTONS
-========================================= */
+/* ACTION BUTTONS */
 
 .project-action-buttons {
   display: flex;
@@ -504,9 +471,7 @@
 }
 
 
-/* =========================================
-   EMPTY STATE
-========================================= */
+/* EMPTY STATE */
 
 .projects-empty-state {
   min-height: 280px;
@@ -553,9 +518,7 @@
 }
 
 
-/* =========================================
-   TABLE FOOTER
-========================================= */
+/* TABLE FOOTER */
 
 .projects-table-footer {
   display: flex;
@@ -576,9 +539,7 @@
 }
 
 
-/* =========================================
-   MODAL OVERLAY
-========================================= */
+/* MODAL OVERLAY */
 
 .project-modal-overlay {
   position: fixed;
@@ -593,9 +554,7 @@
 }
 
 
-/* =========================================
-   EDIT MODAL
-========================================= */
+/* EDIT MODAL */
 
 .project-edit-modal {
   width: 100%;
@@ -621,9 +580,7 @@
 }
 
 
-/* =========================================
-   MODAL HEADER
-========================================= */
+/* MODAL HEADER */
 
 .project-modal-header {
   padding: 23px 25px;
@@ -663,9 +620,7 @@
 }
 
 
-/* =========================================
-   MODAL FORM BODY
-========================================= */
+/* MODAL FORM BODY */
 
 .project-modal-body {
   padding: 25px;
@@ -717,9 +672,7 @@
 }
 
 
-/* =========================================
-   MODAL FOOTER
-========================================= */
+/* MODAL FOOTER */
 
 .project-modal-footer {
   padding: 18px 25px;
@@ -760,9 +713,7 @@
 }
 
 
-/* =========================================
-   RESPONSIVE DESIGN - TABLET
-========================================= */
+/* RESPONSIVE DESIGN - TABLET */
 
 @media (max-width: 1100px) {
 
@@ -786,9 +737,7 @@
 }
 
 
-/* =========================================
-   RESPONSIVE DESIGN - MOBILE
-========================================= */
+/* RESPONSIVE DESIGN - MOBILE */
 
 @media (max-width: 650px) {
 

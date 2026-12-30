@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
-// All sidebar menu links
 const menuItems = [
   { name: 'Overview', icon: LayoutDashboard, path: '/' },
   { name: 'All Projects', icon: Building2, path: '/all-projects' },
@@ -32,7 +31,6 @@ const menuItems = [
 function Sidebar() {
   return (
     <aside className="sidebar">
-      {/* Brand Logo */}
       <div className="logo">
         <Building2 size={28} />
         <h2>BUILDTRACK</h2>
@@ -40,7 +38,6 @@ function Sidebar() {
 
       <p className="menu-title">MAIN MENU</p>
 
-      {/* Main Navigation Links */}
       <nav>
         {menuItems.map((item) => {
           const Icon = item.icon;
@@ -60,7 +57,6 @@ function Sidebar() {
         })}
       </nav>
 
-      {/* Settings Link */}
       <NavLink
         to="/settings"
         className={({ isActive }) =>

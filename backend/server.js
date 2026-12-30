@@ -24,11 +24,9 @@ const ALLOWED_KEYS = [
   'settings'
 ];
 
-// Middlewares
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
 
-// MongoDB connection
 let connectionPromise = null;
 
 async function connectDB() {
@@ -53,12 +51,10 @@ async function connectDB() {
   }
 }
 
-// Check database connection
 function isDbConnected() {
   return mongoose.connection.readyState === 1;
 }
 
-// Connect MongoDB before every request
 app.use(async (req, res, next) => {
   try {
     await connectDB();
@@ -72,7 +68,6 @@ app.use(async (req, res, next) => {
   }
 });
 
-// Health check
 app.get('/', (req, res) => {
   res.json({
     app: 'BUILDTRACK API',
@@ -92,7 +87,6 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Database check middleware
 function requireDb(req, res, next) {
   if (!isDbConnected()) {
     return res.status(503).json({
@@ -102,10 +96,6 @@ function requireDb(req, res, next) {
 
   next();
 }
-
-// =====================================
-// FULL APP SYNC ROUTE
-// =====================================
 
 app.get('/api/sync', requireDb, async (req, res) => {
   try {
@@ -132,10 +122,6 @@ app.get('/api/sync', requireDb, async (req, res) => {
   }
 });
 
-// =====================================
-// GET DATA
-// =====================================
-
 app.get('/api/data/:key', requireDb, async (req, res) => {
   try {
     const { key } = req.params;
@@ -160,10 +146,6 @@ app.get('/api/data/:key', requireDb, async (req, res) => {
     });
   }
 });
-
-// =====================================
-// SAVE OR UPDATE DATA
-// =====================================
 
 app.put('/api/data/:key', requireDb, async (req, res) => {
   try {
@@ -197,11 +179,6 @@ app.put('/api/data/:key', requireDb, async (req, res) => {
   }
 });
 
-// =====================================
-// PROJECT ROUTES
-// =====================================
-
-// Get all projects
 app.get('/api/projects', requireDb, async (req, res) => {
   try {
     const projects = await Project.find()
@@ -217,7 +194,6 @@ app.get('/api/projects', requireDb, async (req, res) => {
   }
 });
 
-// Create project
 app.post('/api/projects', requireDb, async (req, res) => {
   try {
     const project = await Project.create(req.body);
@@ -232,7 +208,6 @@ app.post('/api/projects', requireDb, async (req, res) => {
   }
 });
 
-// Update project
 app.put('/api/projects/:id', requireDb, async (req, res) => {
   try {
     const updated = await Project.findByIdAndUpdate(
@@ -260,7 +235,6 @@ app.put('/api/projects/:id', requireDb, async (req, res) => {
   }
 });
 
-// Delete project
 app.delete('/api/projects/:id', requireDb, async (req, res) => {
   try {
     const deleted = await Project.findByIdAndDelete(
@@ -284,10 +258,6 @@ app.delete('/api/projects/:id', requireDb, async (req, res) => {
     });
   }
 });
-
-// =====================================
-// LOCAL SERVER + VERCEL
-// =====================================
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {

@@ -47,7 +47,6 @@ function Expenses() {
 
   const totalSpent = visibleExpenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
 
-  // Sum of approved quotations (budget reference)
   const approvedBudget = quotations
     .filter((q) => q.status === 'Approved')
     .filter((q) => selectedProject === 'All' || q.projectId === selectedProject)
@@ -140,7 +139,6 @@ function Expenses() {
         </div>
       </div>
 
-      {/* Stats */}
       <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
         <div className="stat-card">
           <div className="stat-top"><span>Total Spent</span><Wallet size={20} /></div>
@@ -166,7 +164,6 @@ function Expenses() {
         </div>
       </div>
 
-      {/* Add Expense Form */}
       <div className="card">
         <div className="card-header">
           <div>
@@ -275,7 +272,6 @@ function Expenses() {
         </form>
       </div>
 
-      {/* Table */}
       <div className="card">
         <div className="card-header">
           <div>

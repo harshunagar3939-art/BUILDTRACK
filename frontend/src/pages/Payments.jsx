@@ -63,13 +63,11 @@ function Payments() {
     saveData(KEYS.payments, payments);
   }, [payments]);
 
-  // Filter payments by selected project
   const visiblePayments =
     selectedProject === 'All'
       ? payments
       : payments.filter((item) => item.projectId === selectedProject);
 
-  // Total Approved Deal from Approved Quotations
   const totalDeal = quotations
     .filter((q) => q.status === 'Approved')
     .filter((q) => selectedProject === 'All' || q.projectId === selectedProject)
@@ -82,16 +80,13 @@ function Payments() {
       return sum + sub + gst;
     }, 0);
 
-  // Total Money Received from Client
   const totalReceived = visiblePayments.reduce(
     (sum, p) => sum + (Number(p.amount) || 0),
     0
   );
 
-  // Total Pending Balance from Client
   const pendingBalance = Math.max(totalDeal - totalReceived, 0);
 
-  // Total Expenses (for simple cash balance check)
   const totalExpenses = expenses
     .filter((e) => selectedProject === 'All' || e.projectId === selectedProject)
     .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
@@ -109,7 +104,6 @@ function Payments() {
   function handleChange(e) {
     const { name, value } = e.target;
 
-    // Auto-fill client name when project changes
     if (name === 'projectId') {
       const found = getProject(value);
       setForm({
@@ -163,7 +157,6 @@ function Payments() {
     setPayments(payments.filter((item) => item.id !== id));
   }
 
-  // Open WhatsApp with ready payment receipt message
   function shareOnWhatsApp(payment) {
     const project = getProject(payment.projectId);
     const mobile = (project?.mobile || '').replace(/\D/g, '');
@@ -206,7 +199,6 @@ function Payments() {
         </select>
       </div>
 
-      {/* Summary Cards */}
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-top"><span>Approved Deal</span><Receipt size={20} /></div>
@@ -238,7 +230,6 @@ function Payments() {
         </div>
       </div>
 
-      {/* Add / Edit Payment Form */}
       <div className="card">
         <div className="card-header">
           <div>
@@ -353,7 +344,6 @@ function Payments() {
         </form>
       </div>
 
-      {/* Payment History Table */}
       <div className="card">
         <div className="card-header">
           <div>

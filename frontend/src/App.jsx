@@ -21,14 +21,10 @@ import { syncWithBackend } from './utils/storage';
 import './App.css';
 
 function App() {
-  // Simple search text shared between Header and AllProjects
   const [globalSearch, setGlobalSearch] = useState('');
-
-  // Backend MongoDB sync status: 'checking' | 'connected' | 'db-offline' | 'server-offline'
   const [dbStatus, setDbStatus] = useState('checking');
   const [syncVersion, setSyncVersion] = useState(0);
 
-  // Pull latest data from MongoDB when app opens
   useEffect(() => {
     let active = true;
 
@@ -47,10 +43,8 @@ function App() {
 
   return (
     <div className="app-layout">
-      {/* Left Navigation Sidebar */}
       <Sidebar />
 
-      {/* Right Main Area */}
       <main className="main-content">
         <Header
           globalSearch={globalSearch}
@@ -58,7 +52,6 @@ function App() {
           dbStatus={dbStatus}
         />
 
-        {/* All App Pages (key refreshes pages after MongoDB sync) */}
         <div key={syncVersion}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -82,7 +75,6 @@ function App() {
             <Route path="/progress" element={<Progress />} />
             <Route path="/settings" element={<Settings />} />
 
-            {/* Redirect unknown URL to Dashboard */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>

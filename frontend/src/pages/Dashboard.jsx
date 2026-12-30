@@ -26,14 +26,12 @@ import {
 function Dashboard() {
   const navigate = useNavigate();
 
-  // Load real data from localStorage
   const projects = loadData(KEYS.projects, sampleData.projects);
   const expenses = loadData(KEYS.expenses, sampleData.expenses);
   const payments = loadData(KEYS.payments, sampleData.payments);
   const quotations = loadData(KEYS.quotations, sampleData.quotations);
   const progressMap = loadData(KEYS.progress, sampleData.progress);
 
-  // Calculate dashboard statistics
   const totalProjects = projects.length;
   const planningCount = projects.filter((p) => p.status === 'Planning').length;
   const runningCount = projects.filter((p) => p.status === 'Running').length;
@@ -43,7 +41,7 @@ function Dashboard() {
   const totalExpenses = expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
   const totalReceived = payments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
 
-  // Check if any project spent 80% or more of its approved quotation budget
+  // Flag projects at or above 80% of approved quotation budget
   const budgetAlerts = projects.filter((project) => {
     const approvedBudget = quotations
       .filter((q) => q.status === 'Approved' && q.projectId === project.id)
@@ -92,7 +90,6 @@ function Dashboard() {
     }
   ];
 
-  // Latest 5 projects
   const recentProjects = projects.slice(0, 5);
 
   function getBadgeClass(status) {
@@ -103,7 +100,6 @@ function Dashboard() {
 
   return (
     <div className="dashboard">
-      {/* Top Heading */}
       <div className="page-heading">
         <div>
           <h2>Dashboard Overview</h2>
@@ -119,7 +115,6 @@ function Dashboard() {
         </button>
       </div>
 
-      {/* Budget Alert Banner */}
       {budgetAlerts.length > 0 && (
         <div className="warning-banner">
           <AlertTriangle size={18} />
@@ -131,7 +126,6 @@ function Dashboard() {
         </div>
       )}
 
-      {/* Stat Cards */}
       <div className="stats-grid">
         {stats.map((item) => {
           const Icon = item.icon;
@@ -153,7 +147,6 @@ function Dashboard() {
         })}
       </div>
 
-      {/* Quick Action Shortcuts */}
       <div className="quick-links">
         <Link to="/payments" className="quick-link-card">
           <div className="quick-link-icon"><IndianRupee size={18} /></div>
@@ -176,7 +169,6 @@ function Dashboard() {
         </Link>
       </div>
 
-      {/* Recent Projects Table */}
       <div className="recent-projects">
         <div className="card-header">
           <div>

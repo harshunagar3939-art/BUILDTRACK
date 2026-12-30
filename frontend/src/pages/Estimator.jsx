@@ -33,7 +33,6 @@ function Estimator() {
   const [quality, setQuality] = useState(matchedQuality ? matchedQuality.key : 'Custom');
   const [ratePerSqFt, setRatePerSqFt] = useState(defaultRate);
 
-  // Fill plot size when user picks a saved project
   function handleProjectSelect(e) {
     const id = e.target.value;
     setSelectedProjectId(id);
@@ -51,13 +50,11 @@ function Estimator() {
     setRatePerSqFt(option.rate);
   }
 
-  // Simple construction area & cost formulas
   const singleFloorArea = (Number(length) || 0) * (Number(width) || 0);
   const floorCount = Number(floors) > 0 ? Number(floors) : 0;
   const totalArea = singleFloorArea * floorCount;
   const totalCost = totalArea * (Number(ratePerSqFt) || 0);
 
-  // Approximate material quantities per sq ft (easy thumb rules)
   const materialEstimate = [
     { name: 'Cement', qty: Math.round(totalArea * 0.4), unit: 'Bags' },
     { name: 'Steel (TMT)', qty: Math.round(totalArea * 4), unit: 'Kg' },
@@ -67,7 +64,6 @@ function Estimator() {
     { name: 'Paint', qty: Math.round(totalArea * 0.18), unit: 'Litres' }
   ];
 
-  // Cost split by construction stage (%)
   const costBreakdown = [
     { name: 'Foundation', percent: 12, value: Math.round(totalCost * 0.12) },
     { name: 'RCC Structure', percent: 28, value: Math.round(totalCost * 0.28) },
@@ -77,7 +73,6 @@ function Estimator() {
     { name: 'Paint & Finishing', percent: 12, value: Math.round(totalCost * 0.12) }
   ];
 
-  // Save this estimate directly as a Draft Quotation
   function handleSaveAsQuotation() {
     if (totalArea <= 0) {
       alert('Please enter valid plot dimensions first.');
@@ -122,7 +117,6 @@ function Estimator() {
         </button>
       </div>
 
-      {/* Input Card */}
       <div className="card">
         <div className="card-header">
           <div>
@@ -198,14 +192,13 @@ function Estimator() {
                 className={`quality-btn ${quality === opt.key ? 'active' : ''}`}
                 onClick={() => handleQualityPick(opt)}
               >
-                <strong>{opt.label} — ₹{opt.rate}/sq ft</strong>
+                <strong>{opt.label} - ₹{opt.rate}/sq ft</strong>
                 <span>{opt.note}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Result Preview */}
         <div className="preview-box">
           <div>
             <span>Single Floor Area</span>
@@ -222,7 +215,6 @@ function Estimator() {
         </div>
       </div>
 
-      {/* Estimated Material Table */}
       <div className="card">
         <div className="card-header">
           <div>
@@ -251,7 +243,6 @@ function Estimator() {
         </div>
       </div>
 
-      {/* Breakdown Table */}
       <div className="card">
         <div className="card-header">
           <div>

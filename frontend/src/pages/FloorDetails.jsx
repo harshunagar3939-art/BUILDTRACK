@@ -25,18 +25,15 @@ function FloorDetails() {
   });
   const [editId, setEditId] = useState(null);
 
-  // Save floors to localStorage whenever list changes
   useEffect(() => {
     saveData(KEYS.floors, floors);
   }, [floors]);
 
-  // Filter floors by selected project
   const visibleFloors =
     selectedProject === 'All'
       ? floors
       : floors.filter((f) => f.projectId === selectedProject);
 
-  // Summary numbers
   const totalRooms = visibleFloors.reduce((sum, f) => sum + (Number(f.rooms) || 0), 0);
   const totalBaths = visibleFloors.reduce((sum, f) => sum + (Number(f.bathrooms) || 0), 0);
   const totalArea = visibleFloors.reduce((sum, f) => sum + (Number(f.area) || 0), 0);
@@ -123,7 +120,6 @@ function FloorDetails() {
         </select>
       </div>
 
-      {/* Summary Stats */}
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-top"><span>Total Floors</span><Layers size={20} /></div>
@@ -147,7 +143,6 @@ function FloorDetails() {
         </div>
       </div>
 
-      {/* Add / Edit Floor Form */}
       <div className="card">
         <div className="card-header">
           <div>
@@ -258,7 +253,6 @@ function FloorDetails() {
         </form>
       </div>
 
-      {/* Floors Table */}
       <div className="card">
         <div className="card-header">
           <div>

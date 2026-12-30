@@ -27,7 +27,6 @@ function Progress() {
   const completedStages = progressMap[selectedProjectId] || [];
   const percent = getProjectProgress(progressMap, selectedProjectId);
 
-  // Toggle a single stage checkbox on/off
   function toggleStage(stageName) {
     if (!selectedProjectId) return;
 
@@ -61,7 +60,6 @@ function Progress() {
     });
   }
 
-  // Send progress update to client on WhatsApp
   function shareProgressOnWhatsApp() {
     if (!activeProject) return;
 
@@ -114,7 +112,6 @@ function Progress() {
         </div>
       ) : (
         <>
-          {/* All Projects Progress Summary Cards */}
           <div className="card">
             <div className="card-header">
               <div>
@@ -164,7 +161,6 @@ function Progress() {
             </div>
           </div>
 
-          {/* Selected Project Stage Checklist */}
           {activeProject && (
             <div className="card">
               <div className="card-header">
@@ -174,7 +170,7 @@ function Progress() {
                       size={17}
                       style={{ marginRight: 6, verticalAlign: 'middle', color: '#2563eb' }}
                     />
-                    {activeProject.projectName} — Stage Checklist
+                    {activeProject.projectName} - Stage Checklist
                   </h3>
                   <p>
                     {completedStages.length} of {PROGRESS_STAGES.length} stages completed ({percent}%)
@@ -199,7 +195,6 @@ function Progress() {
                 </div>
               </div>
 
-              {/* Main Progress Bar */}
               <div className="progress-bar-track" style={{ height: 14, marginBottom: 8 }}>
                 <div
                   className={`progress-bar-fill ${percent === 100 ? 'done' : ''}`}

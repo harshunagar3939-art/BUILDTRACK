@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// Simple schema for construction projects
 const projectSchema = new mongoose.Schema(
   {
     projectName: { type: String, required: true, trim: true },

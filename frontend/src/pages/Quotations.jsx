@@ -25,7 +25,6 @@ function Quotations() {
   );
   const [showForm, setShowForm] = useState(false);
 
-  // Simple quotation form state
   const [projectId, setProjectId] = useState(projects[0]?.id || '');
   const [clientName, setClientName] = useState(projects[0]?.ownerName || '');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
@@ -42,7 +41,6 @@ function Quotations() {
     return found ? found.projectName : 'Custom Project';
   }
 
-  // Helper to calculate subtotal, GST and grand total for any quotation
   function calcTotals(quote) {
     const subTotal = (quote.items || []).reduce(
       (sum, item) => sum + (Number(item.qty) || 0) * (Number(item.rate) || 0),
@@ -53,7 +51,6 @@ function Quotations() {
     return { subTotal, gstAmount, grandTotal };
   }
 
-  // Auto-fill client name when project changes
   function handleProjectChange(e) {
     const id = e.target.value;
     setProjectId(id);
@@ -61,7 +58,6 @@ function Quotations() {
     if (found) setClientName(found.ownerName);
   }
 
-  // Edit line item row
   function updateItem(index, field, value) {
     const updated = items.map((item, i) =>
       i === index ? { ...item, [field]: value } : item
@@ -122,12 +118,10 @@ function Quotations() {
     setQuotations(quotations.filter((q) => q.id !== id));
   }
 
-  // Generate clean PDF using jsPDF + autoTable
   function downloadPDF(quote) {
     const doc = new jsPDF();
     const { subTotal, gstAmount, grandTotal } = calcTotals(quote);
 
-    // Company Header
     doc.setFontSize(18);
     doc.text(settings.companyName || 'BUILDTRACK Constructions', 14, 20);
     doc.setFontSize(10);
@@ -135,7 +129,6 @@ function Quotations() {
     doc.text(settings.address || '', 14, 26);
     doc.text(`Phone: ${settings.phone || ''} | Email: ${settings.email || ''}`, 14, 32);
 
-    // Quotation Info
     doc.setTextColor(0);
     doc.setFontSize(14);
     doc.text(`QUOTATION: ${quote.quoteNumber}`, 14, 46);
@@ -145,7 +138,6 @@ function Quotations() {
     doc.text(`Date: ${formatDate(quote.date)}`, 14, 65);
     doc.text(`Status: ${quote.status}`, 14, 71);
 
-    // Line items table
     const tableRows = (quote.items || []).map((item, idx) => [
       idx + 1,
       item.description,
@@ -197,7 +189,6 @@ function Quotations() {
         </button>
       </div>
 
-      {/* Create Quotation Form */}
       {showForm && (
         <div className="card">
           <div className="card-header">
@@ -239,7 +230,6 @@ function Quotations() {
               </div>
             </div>
 
-            {/* Line Items */}
             <div style={{ marginTop: 20 }}>
               <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 10 }}>
                 Work Items
@@ -336,7 +326,6 @@ function Quotations() {
         </div>
       )}
 
-      {/* Quotations List */}
       <div className="card">
         <div className="card-header">
           <div>

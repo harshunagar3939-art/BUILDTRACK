@@ -3,9 +3,9 @@
 Simple full-stack construction project manager (React + Express + MongoDB Atlas).
 
 ## Folder Structure
-- `frontend/` — React + Vite app (`http://localhost:5173`)
-- `backend/` — Express + Mongoose API (`http://localhost:5001`)
-- `start-all.bat` — Double-click to run both backend and frontend together
+- `frontend/` - React + Vite app (`http://localhost:5173`)
+- `backend/` - Express + Mongoose API (`http://localhost:5001`)
+- `start-all.bat` - Double-click to run both backend and frontend together
 
 ## MongoDB Atlas Setup (One-Time)
 1. Open `backend/.env`

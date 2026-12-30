@@ -43,7 +43,6 @@ const emptyProject = {
 function AllProjects({ globalSearch = '', setGlobalSearch }) {
   const navigate = useNavigate();
 
-  // Load saved projects and progress from localStorage
   const [projects, setProjects] = useState(() =>
     loadData(KEYS.projects, sampleData.projects)
   );
@@ -51,20 +50,16 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
 
   const [statusFilter, setStatusFilter] = useState('All');
 
-  // View & Edit modals
   const [viewProject, setViewProject] = useState(null);
   const [editProject, setEditProject] = useState(null);
   const [editForm, setEditForm] = useState(emptyProject);
 
-  // Save projects whenever list changes
   useEffect(() => {
     saveData(KEYS.projects, projects);
   }, [projects]);
 
-  // Single search text shared with the Header search bar
   const activeSearch = globalSearch.toLowerCase().trim();
 
-  // Filter projects by search text and status
   const filteredProjects = projects.filter((project) => {
     const matchesSearch =
       (project.projectName || '').toLowerCase().includes(activeSearch) ||
@@ -78,25 +73,21 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
     return matchesSearch && matchesStatus;
   });
 
-  // Quick stats
   const totalProjects = projects.length;
   const planningCount = projects.filter((p) => p.status === 'Planning').length;
   const runningCount = projects.filter((p) => p.status === 'Running').length;
   const completedCount = projects.filter((p) => p.status === 'Completed').length;
 
-  // Open edit modal
   function openEdit(project) {
     setEditProject(project);
     setEditForm({ ...emptyProject, ...project });
   }
 
-  // Handle edit input change
   function handleEditChange(e) {
     const { name, value } = e.target;
     setEditForm({ ...editForm, [name]: value });
   }
 
-  // Save updated project
   function handleUpdateProject(e) {
     e.preventDefault();
 
@@ -121,7 +112,6 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
     alert('Project updated successfully!');
   }
 
-  // Delete project and all related records (floors, materials, payments, etc.)
   function handleDeleteProject(id) {
     const ok = window.confirm(
       'Delete this project and all its linked floors, materials, payments and expenses?'
@@ -140,7 +130,6 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
 
   return (
     <div className="all-projects-page">
-      {/* Page Heading */}
       <div className="projects-heading">
         <div>
           <h2>All Projects</h2>
@@ -156,7 +145,6 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
         </button>
       </div>
 
-      {/* Statistics Cards */}
       <div className="projects-stats-grid">
         <div className="project-stat-card">
           <div className="project-stat-icon blue"><Building2 size={22} /></div>
@@ -191,7 +179,6 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
         </div>
       </div>
 
-      {/* Project Table */}
       <div className="projects-table-container">
         <div className="projects-table-heading">
           <div>
@@ -357,7 +344,6 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
         </div>
       </div>
 
-      {/* View Project Details Modal */}
       {viewProject && (
         <div className="modal-overlay" onClick={() => setViewProject(null)}>
           <div className="modal-box" onClick={(e) => e.stopPropagation()}>
@@ -457,7 +443,6 @@ function AllProjects({ globalSearch = '', setGlobalSearch }) {
         </div>
       )}
 
-      {/* Edit Project Modal */}
       {editProject && (
         <div className="project-modal-overlay" onClick={() => setEditProject(null)}>
           <div className="project-edit-modal" onClick={(e) => e.stopPropagation()}>

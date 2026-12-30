@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Search, Bell, UserCircle } from 'lucide-react';
 import { KEYS, loadData, sampleData } from '../utils/storage';
 
-// Title & subtitle for each page route
 const pageInfo = {
   '/': {
     title: 'Overview',
@@ -62,7 +61,6 @@ function Header({ globalSearch, setGlobalSearch, dbStatus = 'local' }) {
 
   const info = pageInfo[location.pathname] || pageInfo['/'];
 
-  // Simple database connection pill label
   const statusLabel =
     dbStatus === 'connected'
       ? 'MongoDB Live'
@@ -79,12 +77,10 @@ function Header({ globalSearch, setGlobalSearch, dbStatus = 'local' }) {
       ? 'db-pill pending'
       : 'db-pill local';
 
-  // Read latest counts for simple notification list
   const projects = loadData(KEYS.projects, sampleData.projects);
   const runningCount = projects.filter((p) => p.status === 'Running').length;
   const planningCount = projects.filter((p) => p.status === 'Planning').length;
 
-  // Close notifications popup whenever user switches page
   function toggleNotif() {
     setShowNotif(!showNotif);
   }
@@ -94,7 +90,6 @@ function Header({ globalSearch, setGlobalSearch, dbStatus = 'local' }) {
     setGlobalSearch(value);
     setShowNotif(false);
 
-    // Go to All Projects page when user searches
     if (location.pathname !== '/all-projects' && value.trim()) {
       navigate('/all-projects');
     }
@@ -108,12 +103,10 @@ function Header({ globalSearch, setGlobalSearch, dbStatus = 'local' }) {
       </div>
 
       <div className="header-right">
-        {/* Live Database Status */}
         <span className={statusClass} title="Backend & MongoDB Atlas status">
           {statusLabel}
         </span>
 
-        {/* Global Search */}
         <div className="search-box">
           <Search size={17} />
           <input
@@ -123,7 +116,6 @@ function Header({ globalSearch, setGlobalSearch, dbStatus = 'local' }) {
           />
         </div>
 
-        {/* Notifications Popup */}
         <div className="notif-wrapper">
           <button
             type="button"
@@ -157,7 +149,6 @@ function Header({ globalSearch, setGlobalSearch, dbStatus = 'local' }) {
           )}
         </div>
 
-        {/* Profile / Settings Icon */}
         <button
           type="button"
           className="icon-btn"

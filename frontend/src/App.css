@@ -20,9 +20,7 @@ a {
   min-height: 100vh;
 }
 
-/* =========================
-   SIDEBAR
-========================= */
+/* Sidebar */
 
 .sidebar {
   width: 245px;
@@ -101,9 +99,7 @@ a {
   margin-top: auto;
 }
 
-/* =========================
-   MAIN CONTENT & HEADER
-========================= */
+/* Main Content & Header */
 
 .main-content {
   flex: 1;
@@ -257,9 +253,7 @@ a {
   margin-bottom: 2px;
 }
 
-/* =========================
-   COMMON PAGE LAYOUT
-========================= */
+/* Page Layout */
 
 .page,
 .dashboard {
@@ -375,9 +369,7 @@ a {
   gap: 6px;
 }
 
-/* =========================
-   STAT CARDS
-========================= */
+/* Stat Cards */
 
 .stats-grid {
   display: grid;
@@ -424,9 +416,7 @@ a {
   color: #7c8799;
 }
 
-/* =========================
-   CARDS & CHARTS
-========================= */
+/* Cards & Charts */
 
 .card,
 .recent-projects {
@@ -526,9 +516,7 @@ a {
   justify-content: center;
 }
 
-/* =========================
-   TABLES
-========================= */
+/* Tables */
 
 .table-wrapper {
   width: 100%;
@@ -608,9 +596,7 @@ a {
   font-size: 16px;
 }
 
-/* =========================
-   FORMS (SHARED & ADD PROJECT)
-========================= */
+/* Forms */
 
 .add-project {
   padding: 28px 30px;
@@ -1069,9 +1055,7 @@ a {
   gap: 10px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* Responsive */
 
 @media (max-width: 1050px) {
   .stats-grid,

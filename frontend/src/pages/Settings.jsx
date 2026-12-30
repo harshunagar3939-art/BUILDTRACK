@@ -15,7 +15,7 @@ import {
   getProjectProgress
 } from '../utils/storage';
 
-// Simple helper for PDF currency text (default PDF font supports "Rs.")
+// jsPDF default font does not support the rupee symbol
 function pdfMoney(value) {
   return `Rs. ${(Number(value) || 0).toLocaleString('en-IN')}`;
 }
@@ -50,7 +50,6 @@ function Settings() {
     setMessage('All records cleared from browser storage.');
   }
 
-  // Export all BUILDTRACK data into one clean PDF report
   function handleDownloadPDF() {
     const projects = loadData(KEYS.projects, sampleData.projects);
     const payments = loadData(KEYS.payments, sampleData.payments);
@@ -70,7 +69,6 @@ function Settings() {
     const doc = new jsPDF();
     const today = new Date().toISOString().slice(0, 10);
 
-    // Company Header
     doc.setFontSize(18);
     doc.text(form.companyName || 'BUILDTRACK Constructions', 14, 18);
     doc.setFontSize(10);
@@ -79,7 +77,6 @@ function Settings() {
     doc.text(`Phone: ${form.phone || ''} | Email: ${form.email || ''}`, 14, 30);
     doc.text(`Full Report Date: ${formatDate(today)}`, 14, 36);
 
-    // Quick Summary
     doc.setTextColor(0);
     doc.setFontSize(12);
     doc.text(
@@ -88,7 +85,6 @@ function Settings() {
       46
     );
 
-    // 1. Projects Table
     let currentY = 54;
     doc.setFontSize(13);
     doc.text('1. Projects & Work Progress', 14, currentY);
@@ -107,7 +103,6 @@ function Settings() {
           : [['No projects found', '-', '-', '-', '-']]
     });
 
-    // 2. Client Payments Table
     currentY = doc.lastAutoTable.finalY + 12;
     doc.setFontSize(13);
     doc.text('2. Client Payments', 14, currentY);
@@ -127,7 +122,6 @@ function Settings() {
           : [['No payments found', '-', '-', '-', '-', '-']]
     });
 
-    // 3. Expenses Table
     currentY = doc.lastAutoTable.finalY + 12;
     doc.setFontSize(13);
     doc.text('3. Expenses', 14, currentY);
@@ -147,7 +141,6 @@ function Settings() {
           : [['No expenses found', '-', '-', '-', '-', '-']]
     });
 
-    // 4. Materials Table
     currentY = doc.lastAutoTable.finalY + 12;
     doc.setFontSize(13);
     doc.text('4. Materials', 14, currentY);
@@ -167,7 +160,6 @@ function Settings() {
           : [['No materials found', '-', '-', '-', '-', '-']]
     });
 
-    // 5. Quotations Table
     currentY = doc.lastAutoTable.finalY + 12;
     doc.setFontSize(13);
     doc.text('5. Quotations', 14, currentY);
@@ -307,7 +299,6 @@ function Settings() {
         </div>
       </form>
 
-      {/* PDF Report & Data Management */}
       <div className="card" style={{ marginTop: 22 }}>
         <div className="card-header">
           <div>

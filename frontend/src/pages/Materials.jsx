@@ -30,7 +30,6 @@ function Materials() {
     saveData(KEYS.materials, materials);
   }, [materials]);
 
-  // Filter by project and search keyword
   const visibleMaterials = materials.filter((item) => {
     const matchProject = selectedProject === 'All' || item.projectId === selectedProject;
     const matchSearch =
@@ -39,7 +38,6 @@ function Materials() {
     return matchProject && matchSearch;
   });
 
-  // Summary calculations
   const totalCost = visibleMaterials.reduce(
     (sum, m) => sum + (Number(m.quantity) || 0) * (Number(m.rate) || 0),
     0
@@ -139,7 +137,6 @@ function Materials() {
         </div>
       </div>
 
-      {/* Stats */}
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-top"><span>Material Items</span><Boxes size={20} /></div>
@@ -163,7 +160,6 @@ function Materials() {
         </div>
       </div>
 
-      {/* Add Material Form */}
       <div className="card">
         <div className="card-header">
           <div>
@@ -289,7 +285,6 @@ function Materials() {
         </form>
       </div>
 
-      {/* Table */}
       <div className="card">
         <div className="card-header">
           <div>
